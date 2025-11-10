@@ -177,7 +177,7 @@ def test_single_volume(image_next, image, image_prev, label, net, classes, patch
     if not os.path.exists(Result_path):
         os.makedirs(Result_path)
     num_case = case[0]
-    test_vol_path = "../data/testVol" + "/" + num_case + ".nii.gz"
+    test_vol_path = "../data/testVol" + "/" + num_case + ".nii"
     vol_image = sitk.ReadImage(test_vol_path)
     
     # Create SimpleITK images from numpy arrays for evaluation
@@ -185,18 +185,18 @@ def test_single_volume(image_next, image, image_prev, label, net, classes, patch
     pred_image.SetSpacing(vol_image.GetSpacing())
     pred_image.SetDirection(vol_image.GetDirection())
     pred_image.SetOrigin(vol_image.GetOrigin())
-    pred_path = './Result/' + num_case +'_segmentation.nii.gz' 
+    pred_path = './Result/' + num_case +'_segmentation.nii' 
     sitk.WriteImage(pred_image, pred_path)
     
     label_image = sitk.GetImageFromArray(label)
     label_image.SetSpacing(vol_image.GetSpacing())
     label_image.SetDirection(vol_image.GetDirection())
     label_image.SetOrigin(vol_image.GetOrigin())
-    label_path = './Result/' + num_case +'_label_segmentation.nii.gz' 
+    label_path = './Result/' + num_case +'_label_segmentation.nii' 
     sitk.WriteImage(label_image, label_path)
     
     # Load ground truth mask for evaluation
-    mask_path = "../data/testMask/"+num_case+".nii.gz"
+    mask_path = "../data/testMask/"+num_case+".nii"
     mask_img  = sitk.ReadImage(mask_path)
     
     image1 = pred_image

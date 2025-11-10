@@ -47,7 +47,7 @@ The directory structure of the whole project is as follows:
 ├── model
 │   └── vit_checkpoint
 │       └── imagenet21k
-│           └── R50+ViT-B_16.npz
+│           └── imagenet21k_R50+ViT-B_16.npz
 │           
 └── data
     ├── trainVol
